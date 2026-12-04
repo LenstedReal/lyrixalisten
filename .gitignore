@@ -1,0 +1,9 @@
+# Sistem ve düzenleyici dosyaları
+.DS_Store
+Thumbs.db
+*.swp
+*~
+# Vercel CLI yerel klasörü
+.vercel
+# Yerel testler
+node_modules/
