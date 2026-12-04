@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07060d">
+<meta name="description" content="Lyrixa Listen by lenstedreal: sözünü yaz, türü seç, sahnedeki grup söylesin. Ücretsiz, hesap yok; ses, beat ve video tamamen telefonunda üretilir.">
+<meta property="og:title" content="Lyrixa Listen by lenstedreal">
+<meta property="og:description" content="Sözünü yaz, türü seç, sahnedeki grup söylesin. 9:16 videosunu paylaş.">
+<title>Lyrixa Listen</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&family=Tilt+Neon&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <h1 class="logo"><span class="n1">Lyrixa</span> <span class="n2">Listen</span></h1>
+    <p class="by">by lenstedreal</p>
+  </div>
+  <button type="button" class="pill" id="uiLang" aria-label="Dil / Language">EN</button>
+</header>
+
+<main class="wrap">
+  <section class="stagecol" aria-label="Sahne">
+    <div class="stageframe">
+      <div class="stagebox">
+        <canvas id="cv" width="1080" height="1920"></canvas>
+        <button type="button" class="bigplay" id="bigplay" data-ta="sing"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
+        <div class="busy" id="busy" hidden><div class="eqa" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><p data-t="prep"></p></div>
+        <div class="prog" aria-hidden="true"><i id="progbar"></i></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="card" style="--c:var(--pink)">
+      <div class="ch">
+        <h2><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span data-t="words"></span></h2>
+        <div class="seg sm" id="lyrLang"></div>
+      </div>
+      <textarea id="lyr" maxlength="400" data-tp="ph" spellcheck="false"></textarea>
+      <div class="meter"><i id="cntbar"></i></div>
+      <div class="row between">
+        <div class="row">
+          <button type="button" class="pill" id="idea"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9l-4.7 1.8L12 15.5l-1.8-4.7L5.5 9l4.7-1.3z"/><path d="M19 15l.7 1.8 1.8.7-1.8.7L19 20l-.7-1.8-1.8-.7 1.8-.7z"/></svg><span data-t="ideas"></span></button>
+          <button type="button" class="pill ghost" id="clr"><span data-t="clear"></span></button>
+        </div>
+        <span class="small" id="cnt">0/400</span>
+      </div>
+    </div>
+
+    <div class="card" style="--c:var(--cyan)">
+      <div class="ch"><h2><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg><span data-t="genre"></span></h2></div>
+      <div class="tiles" id="genres"></div>
+      <div class="sub"><span class="lbl" data-t="tempo"></span><div class="seg" id="tempo"></div></div>
+      <div class="sub"><span class="lbl" data-t="layers"></span><div class="row" id="layers"></div></div>
+    </div>
+
+    <div class="card" style="--c:var(--lime)">
+      <div class="ch"><h2><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span data-t="voice"></span></h2></div>
+      <div class="seg" id="voices"></div>
+      <div class="sub">
+        <div class="row between"><span class="lbl" data-t="char"></span><span class="row"><button type="button" class="arrow" id="cprev" data-ta="prev">‹</button><button type="button" class="arrow" id="cnext" data-ta="next">›</button></span></div>
+        <div class="chars" id="chars" tabindex="0"></div>
+      </div>
+    </div>
+
+    <div class="card" style="--c:var(--amber)">
+      <div class="ch"><h2><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span data-t="personal"></span></h2></div>
+      <div class="row">
+        <label class="photo">
+          <img id="facePrev" alt="" hidden>
+          <svg class="ic" id="faceIc" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg>
+          <span data-t="photo"></span>
+          <input type="file" id="photo" accept="image/*">
+        </label>
+        <button type="button" class="pill ghost" id="rmphoto" hidden><span data-t="rmphoto"></span></button>
+      </div>
+      <div class="two"><input type="text" id="to" maxlength="24" data-tp="to"><input type="text" id="from" maxlength="24" data-tp="from"></div>
+      <input type="text" id="name" maxlength="20" data-tp="name">
+      <button type="button" class="pill wide" id="link"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg><span data-t="link"></span></button>
+      <p class="small" data-t="note"></p>
+    </div>
+  </section>
+</main>
+
+<div class="dock">
+  <p class="toast" id="status" role="status"></p>
+  <div class="dockrow">
+    <button type="button" class="btn sing" id="sing"></button>
+    <button type="button" class="btn rec" id="rec"><i class="dot" aria-hidden="true"></i><span data-t="rec"></span></button>
+  </div>
+</div>
+
+<div class="sheet" id="sheet" aria-hidden="true">
+  <div class="box" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="row between"><h3 id="sheetTitle" data-t="vready"></h3><button type="button" class="arrow" id="sheetClose" data-ta="close">×</button></div>
+    <video id="vid" controls playsinline></video>
+    <div class="row">
+      <button type="button" class="btn sing" id="dl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="dl"></span></button>
+      <button type="button" class="btn rec" id="share" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8 8l4-4 4 4M5 13v6h14v-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="share"></span></button>
+    </div>
+    <p class="small" id="sheetNote"></p>
+  </div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/text.js"></script>
+<script src="js/composer.js"></script>
+<script src="js/voice.js"></script>
+<script src="js/instruments.js"></script>
+<script src="js/mix.js"></script>
+<script src="js/stage.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
