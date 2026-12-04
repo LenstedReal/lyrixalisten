@@ -33,11 +33,7 @@ git commit -m "kısa açıklama"
 git push
 ```
 
-Yeni bir sürüm çıkarırken `CHANGELOG.md` dosyasına not ekle ve GitHub'da sürüm oluştur:
-
-```bash
-gh release create v1.0.1 --title "Lyrixa Listen 1.0.1" --notes "değişiklikler"
-```
+Önemli değişiklikleri `CHANGELOG.md` dosyasına not et.
 
 ## Dosyalar
 
@@ -57,7 +53,6 @@ icon.svg, icon-*.png  simgeler
 vercel.json           Vercel ayarları
 og.png                paylaşım önizleme görseli
 robots.txt, sitemap.xml  arama motorları
-LICENSE               lisans (tüm hakları saklıdır)
 CHANGELOG.md          sürüm notları
 ```
 
@@ -68,4 +63,4 @@ CHANGELOG.md          sürüm notları
 3. Şarkı başına paylaşım önizlemesi
 4. SEO sayfaları: şarkı fikirleri, söz yazma rehberi
 
-Tüm hakları saklıdır © 2026 lenstedreal. Ayrıntılar: [LICENSE](LICENSE).
+© 2026 lenstedreal.

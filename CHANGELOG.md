@@ -27,5 +27,5 @@ Lyrixa Listen by lenstedreal. Tüm önemli değişiklikler bu dosyada tutulur. S
 - `vercel.json`: güvenlik başlıkları ve önbellek ayarları.
 - `.gitignore`.
 - Paylaşım önizlemesi: Open Graph ve Twitter etiketleri, `og.png` (1200×630).
-- `robots.txt`, `sitemap.xml`, `LICENSE` (tüm hakları saklıdır).
+- `robots.txt`, `sitemap.xml`.
 - me.lenstedreal.info projeler bölümüne Lyrixa Listen kartı.
